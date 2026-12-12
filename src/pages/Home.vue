@@ -24,18 +24,17 @@ const groups = computed(() => {
 
 <template>
   <section class="home">
-    <nav v-if="allTags.length" class="tag-bar">
-      <button type="button" :class="{ active: !activeTag }" @click="activeTag = null">全部</button>
-      <button
-        v-for="t in allTags"
-        :key="t"
-        type="button"
-        :class="{ active: t === activeTag }"
-        @click="activeTag = t"
-      >
-        {{ t }}
-      </button>
-    </nav>
+    <div class="archive-title">
+      <h1>文章归档</h1>
+      <label class="filter">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M6 12h12m-9 6h6"/></svg>
+        <select v-model="activeTag" aria-label="按标签筛选">
+          <option :value="null">全部标签</option>
+          <option v-for="t in allTags" :key="t" :value="t">{{ t }}</option>
+        </select>
+      </label>
+    </div>
+
 
     <div v-for="[year, list] in groups" :key="year" class="year-group">
       <h2 class="year">{{ year }}</h2>

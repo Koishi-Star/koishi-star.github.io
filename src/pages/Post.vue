@@ -49,6 +49,16 @@ const onScroll = () => {
 const setupSpy = async () => {
   await nextTick()
   if (!proseEl.value) return
+  for (const image of proseEl.value.querySelectorAll('img:not(a img)')) {
+    const link = document.createElement('a')
+    link.href = image.src
+    link.target = '_blank'
+    link.rel = 'noopener'
+    link.className = 'original'
+    link.title = lang.value === 'zh' ? '在新标签页查看原图' : 'Open full-size image'
+    image.replaceWith(link)
+    link.append(image)
+  }
   spyHeadings = [
     ...proseEl.value.querySelectorAll('h1[id],h2[id],h3[id],h4[id]'),
   ] as HTMLElement[]
