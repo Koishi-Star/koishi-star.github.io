@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Probably Stolen · 打印材料覆盖</title>
+<style>
+:root{
+  --bg:#faf9f4; --paper:#fffaf0; --soft:#efefe6; --fg:#232e2c; --muted:#606d69;
+  --border:#dadfd6; --accent:#2f6f5e; --accent-deep:#164739; --sun:#ecaa66; --code:#f2f2eb;
+  --cell:clamp(34px, calc((100vw - 96px) / 6.4), 46px);
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0 auto; max-width:730px; padding:14px 14px 12px;
+  background:var(--bg); color:var(--fg);
+  font:14px/1.6 'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:11px}
+.hd h1{margin:0;font:700 17px/1.3 'DM Serif Display',Georgia,'Songti SC','Noto Serif CJK SC',SimSun,serif;letter-spacing:.02em}
+.hd .meta{font:11px/1.4 'JetBrains Mono',Consolas,monospace;color:var(--muted);white-space:nowrap}
+.cov{margin-bottom:12px}
+.cov-line{display:flex;align-items:center;gap:7px}
+.cov .big{font:700 23px/1 'JetBrains Mono',Consolas,monospace;color:var(--accent-deep);font-variant-numeric:tabular-nums}
+.cov .slash{font:12px/1 'JetBrains Mono',Consolas,monospace;color:var(--muted)}
+.cov .clabel{font-size:12px;color:var(--muted)}
+.btns{margin-left:auto;display:flex;gap:6px}
+.btn{padding:3px 12px;font-size:12px;line-height:1.5;font-family:inherit;color:var(--fg);background:var(--paper);border:1px solid var(--border);border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent-deep)}
+.btn.pri{border-color:rgba(47,111,94,.5);color:var(--accent)}
+.bar{margin-top:7px;height:5px;border-radius:3px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent-deep));transition:width .25s ease}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:13px;line-height:1.4;font-family:inherit;color:var(--fg);background:var(--paper);border:1px solid var(--border);border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fffaf0}
+.chip .dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--sun)}
+.chip .nm-f,.chip .nm-s{white-space:nowrap}
+.chip .nm-s{display:none}
+.mg{flex:none;font:700 10px/1 'JetBrains Mono',Consolas,monospace;color:var(--accent);background:rgba(47,111,94,.1);padding:2px 5px;border-radius:8px}
+.chip.on .mg{display:none}
+.hm{display:grid;grid-template-columns:44px repeat(6,var(--cell));gap:2px;margin-top:2px}
+.hm .corner{height:14px}
+.hm .lab{display:flex;align-items:flex-end;justify-content:center;height:14px;padding-bottom:2px;font-size:10.5px;line-height:1;color:var(--muted);white-space:nowrap}
+.hm .rlab{display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:10.5px;line-height:1;color:var(--muted);white-space:nowrap}
+.hm .lab.act,.hm .rlab.act{color:var(--accent);font-weight:700}
+.hm .cell{height:var(--cell);border-radius:5px;display:flex;align-items:center;justify-content:center;font:600 12px/1 'JetBrains Mono',Consolas,monospace;background:rgba(242,242,235,.55)}
+.hm .cell.zero{font-weight:400;color:#b8c1b9}
+.lg{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:9px;font-size:11px;line-height:1.5;color:var(--muted)}
+.lg .sw{flex:none;width:22px;height:9px;border-radius:3px}
+.lg .swg{background:linear-gradient(90deg,rgba(47,111,94,.12),rgba(47,111,94,.72))}
+.lg .swa{background:linear-gradient(90deg,rgba(236,170,102,.2),rgba(236,170,102,.8))}
+.cap{margin:9px 0 0;font-size:11px;line-height:1.7;color:var(--muted)}
+.cap .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sun)}
+@media (max-width:380px){
+  .chip .nm-f{display:none}
+  .chip .nm-s{display:inline}
+  .cov .clabel{display:none}
+}
+:root.dark{color-scheme:dark;--bg:#152020;--fg:#eef2ed;--muted:#beccc6;--paper:#182424;--soft:#263a34;--border:#41564d;--accent:#94d4bf;--accent-deep:#bcebd9}
+.chip.on{color:var(--bg)}.hm .cell.zero{background:var(--soft);color:var(--muted)}
+.dark .hm .cell:not(.zero){color:#fff!important;text-shadow:0 1px 3px #111}.hm .cell:not(.zero){font-weight:bold}
+@media(max-width:340px){:root{--cell:clamp(22px,calc((100vw - 94px)/6.4),34px)}body{padding:10px 5px}.hd{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <h1>打印材料覆盖一览</h1>
+  <span class="meta">36 种打印 · 11 类组合</span>
+</header>
+
+<div class="cov">
+  <div class="cov-line">
+    <span class="big" id="covN">23</span><span class="slash">/ 36</span><span class="clabel">种打印已覆盖</span>
+    <span class="btns">
+      <button class="btn pri" id="resetBtn" type="button">重置</button>
+      <button class="btn" id="clearBtn" type="button">清空</button>
+    </span>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+</div>
+
+<div class="chips" id="chips"></div>
+
+<div class="hm" id="hm" aria-label="6×6 材料矩阵：对角线为单材料独用数，其余为两材料共需数"></div>
+
+<div class="lg">
+  <span class="sw swg"></span>共需（两种同用）
+  <span class="sw swa"></span>对角线＝独用
+  <span>色深随数量 0–8</span>
+</div>
+
+<p class="cap">覆盖＝所选材料凑齐打印的全部所需。36 种打印归并为 11 类材料组合，矩阵对角线与上三角的 11 个非空格各对应一类、合计 36 种。<i class="dot"></i> 标记的材料可由「垃圾」回收产出，亦为默认勾选。数据汇总自《Probably Stolen》3D 打印配方，未含逐条原始数据。</p>
+
+<script type="application/json" id="ps-data">{"mats":[{"name":"废金属","short":"废金属","junk":true},{"name":"3D打印耗材","short":"耗材","junk":true},{"name":"金属锭","short":"金属锭","junk":false},{"name":"电子元件","short":"电子","junk":false},{"name":"碎玻璃料","short":"碎玻璃","junk":true},{"name":"枪械零件","short":"枪械","junk":false}],"classes":[{"m":[0],"n":8},{"m":[1],"n":6},{"m":[0,1],"n":5},{"m":[2],"n":4},{"m":[0,2],"n":3},{"m":[1,3],"n":2},{"m":[4],"n":2},{"m":[0,3],"n":2},{"m":[0,4],"n":2},{"m":[3,4],"n":1},{"m":[0,5],"n":1}]}</script>
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('ps-data').textContent);
+  var TOTAL = 0;
+  DATA.classes.forEach(function (c) { TOTAL += c.n; });
+
+  /*LOGIC-START*/
+  function cov(sel) {
+    var n = 0;
+    for (var i = 0; i < DATA.classes.length; i++) {
+      var c = DATA.classes[i], ok = true;
+      for (var j = 0; j < c.m.length; j++) {
+        if (!sel.has(c.m[j])) { ok = false; break; }
+      }
+      if (ok) n += c.n;
+    }
+    return n;
+  }
+  function marginal(sel, m) {
+    var t = new Set(sel);
+    t.add(m);
+    return cov(t) - cov(sel);
+  }
+  function matrix() {
+    var k = DATA.mats.length, M = [];
+    for (var i = 0; i < k; i++) M.push(new Array(k).fill(0));
+    for (var i = 0; i < DATA.classes.length; i++) {
+      var c = DATA.classes[i];
+      if (c.m.length === 1) M[c.m[0]][c.m[0]] += c.n;
+      else if (c.m.length === 2) { M[c.m[0]][c.m[1]] += c.n; M[c.m[1]][c.m[0]] += c.n; }
+    }
+    return M;
+  }
+  function defaultSel() {
+    var s = new Set();
+    for (var i = 0; i < DATA.mats.length; i++) if (DATA.mats[i].junk) s.add(i);
+    return s;
+  }
+  /*LOGIC-END*/
+
+  var covN = document.getElementById('covN');
+  var barFill = document.getElementById('barFill');
+  var chipsEl = document.getElementById('chips');
+  var hmEl = document.getElementById('hm');
+  var chips = [], colLabs = [], rowLabs = [];
+  var sel = defaultSel();
+
+  DATA.mats.forEach(function (m, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.setAttribute('aria-pressed', 'false');
+    b.title = m.junk ? '「垃圾」回收可产出' : m.name;
+    if (m.junk) {
+      var d = document.createElement('i');
+      d.className = 'dot';
+      b.appendChild(d);
+    }
+    var f = document.createElement('span');
+    f.className = 'nm-f';
+    f.textContent = m.name;
+    b.appendChild(f);
+    var s = document.createElement('span');
+    s.className = 'nm-s';
+    s.textContent = m.short;
+    b.appendChild(s);
+    var mg = document.createElement('b');
+    mg.className = 'mg';
+    b.appendChild(mg);
+    b.addEventListener('click', function () {
+      if (sel.has(i)) sel.delete(i); else sel.add(i);
+      update();
+    });
+    chipsEl.appendChild(b);
+    chips.push(b);
+  });
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+
+  var M = matrix();
+  hmEl.appendChild(el('span', 'corner', ''));
+  DATA.mats.forEach(function (m, j) {
+    var l = el('span', 'lab', m.short);
+    hmEl.appendChild(l);
+    colLabs.push(l);
+  });
+  DATA.mats.forEach(function (m, i) {
+    var r = el('span', 'rlab', m.short);
+    hmEl.appendChild(r);
+    rowLabs.push(r);
+    DATA.mats.forEach(function (m2, j) {
+      var v = M[i][j];
+      var c = el('span', 'cell');
+      if (i === j) c.classList.add('diag');
+      if (v === 0) {
+        c.classList.add('zero');
+        c.textContent = '·';
+      } else {
+        c.textContent = v;
+        var a;
+        if (i === j) {
+          a = 0.20 + (v / 8) * 0.60;
+          c.style.background = 'rgba(236,170,102,' + a.toFixed(2) + ')';
+          c.style.color = a > 0.58 ? '#fffaf0' : '#232e2c';
+        } else {
+          a = 0.10 + (v / 8) * 0.62;
+          c.style.background = 'rgba(47,111,94,' + a.toFixed(2) + ')';
+          c.style.color = a > 0.42 ? '#fffaf0' : '#232e2c';
+        }
+      }
+      c.title = i === j
+        ? '仅「' + DATA.mats[i].name + '」独用 ' + v + ' 种'
+        : DATA.mats[i].short + ' × ' + DATA.mats[j].short + '：共需 ' + v + ' 种';
+      hmEl.appendChild(c);
+    });
+  });
+
+  function update() {
+    var n = cov(sel);
+    covN.textContent = n;
+    barFill.style.width = (n * 100 / TOTAL) + '%';
+    chips.forEach(function (b, i) {
+      var on = sel.has(i);
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var mg = b.querySelector('.mg');
+      if (on) {
+        mg.style.display = 'none';
+      } else {
+        mg.style.display = '';
+        mg.textContent = '+' + marginal(sel, i);
+      }
+      if (rowLabs[i]) rowLabs[i].classList.toggle('act', on);
+      if (colLabs[i]) colLabs[i].classList.toggle('act', on);
+    });
+  }
+
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    sel = defaultSel();
+    update();
+  });
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    sel = new Set();
+    update();
+  });
+
+  update();
+})();
+</script>
+<script>
+const host=window.frameElement,scheme=matchMedia('(prefers-color-scheme: dark)');
+function sync(){document.documentElement.classList.toggle('dark',host?host.ownerDocument.documentElement.classList.contains('dark'):scheme.matches)}
+sync();if(host){new MutationObserver(sync).observe(host.ownerDocument.documentElement,{attributes:true,attributeFilter:['class']});new ResizeObserver(()=>host.style.height=document.body.offsetHeight+4+'px').observe(document.body)}else scheme.addEventListener('change',sync);
+</script>
+</body>
+</html>
