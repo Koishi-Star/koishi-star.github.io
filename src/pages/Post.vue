@@ -152,7 +152,7 @@ watchEffect(() => {
     <div class="post-body">
       <!-- 内容是自己 markdown 管线构建期生成的静态 HTML，无用户输入，v-html 安全 -->
       <div ref="proseEl" class="prose" v-html="html" />
-      <nav v-if="toc.length >= 4" class="post-toc" aria-label="目录">
+      <nav v-if="toc.length >= 3" class="post-toc" aria-label="目录">
         <p class="post-toc-title">目录</p>
         <a
           v-for="t in toc"
