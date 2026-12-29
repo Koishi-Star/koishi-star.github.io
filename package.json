@@ -6,7 +6,7 @@
   "packageManager": "pnpm@12.5.1",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/generate-static-routes.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

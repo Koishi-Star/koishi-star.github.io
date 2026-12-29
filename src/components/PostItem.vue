@@ -7,7 +7,7 @@ const fmt = new Intl.DateTimeFormat('zh-CN', { month: '2-digit', day: '2-digit',
 
 <template>
   <li class="post-item">
-    <RouterLink :to="`/posts/${post.slug}`" class="entry">
+    <RouterLink :to="`/posts/${post.slug}/`" class="entry">
       <time :datetime="post.date">{{ fmt.format(new Date(post.date)).replace('/', '.') }}</time>
       <div>
         <h3 class="post-item-title">{{ post.title }} <span v-if="post.langs?.includes('en')" class="lang-badge">EN</span></h3>
